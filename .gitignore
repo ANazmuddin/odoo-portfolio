@@ -1,0 +1,13 @@
+# Konfigurasi lokal & kredensial
+config/odoo.conf
+.env
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pengaturan editor & file sementara
+.vscode/
+*.swp
+.DS_Store
