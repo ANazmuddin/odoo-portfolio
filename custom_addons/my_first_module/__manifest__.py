@@ -3,7 +3,8 @@
     'version': '18.0.1.0.0',
     'summary': 'Aplikasi latihan pertama untuk mencatat barang',
     'category': 'Tools',
-    'author': 'Nama Kamu',
+    'author': 'Ahnan Dev',
+    'license': 'LGPL-3',
     'depends': ['base'],
     'data': [
         'security/ir.model.access.csv',

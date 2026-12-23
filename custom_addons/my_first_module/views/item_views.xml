@@ -7,6 +7,11 @@
             <list>
                 <field name="name"/>
                 <field name="price"/>
+                <field name="qty"/>
+                <field name="total_value" sum="Total Semua Barang"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'active'"/>
             </list>
         </field>
     </record>
@@ -16,14 +21,46 @@
         <field name="model">my.item</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_confirm"
+                            type="object"
+                            string="Aktifkan"
+                            class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_reset_draft"
+                            type="object"
+                            string="Kembalikan ke Draft"
+                            invisible="state != 'active'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active"/>
+                </header>
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="price"/>
+                        <group>
+                            <field name="name"/>
+                            <field name="price"/>
+                        </group>
+                        <group>
+                            <field name="qty"/>
+                            <field name="total_value"/>
+                        </group>
+                    </group>
+                    <group>
                         <field name="notes"/>
                     </group>
                 </sheet>
             </form>
+        </field>
+    </record>
+
+    <record id="view_my_item_search" model="ir.ui.view">
+        <field name="name">my.item.search</field>
+        <field name="model">my.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="filter_active" string="Sudah Aktif" domain="[('state', '=', 'active')]"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+            </search>
         </field>
     </record>
 
